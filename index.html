@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Vidueiros</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    animation: fadeIn 2s ease;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero p {
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: white;
+    color: #1e3a8a;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0f172a;
+    color: white;
+}
+
+/* SECCIONES */
+.section {
+    padding: 80px 10%;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #3b82f6;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #334155;
+}
+
+/* SKILLS */
+.skills span {
+    display: inline-block;
+    background: #3b82f6;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Christian Vidueiros</h1>
+    <p>Estudiante de informática | Motivado | Trabajo en equipo</p>
+    <a href="#about" class="btn">Ver más ↓</a>
+</section>
+
+<!-- SOBRE MI -->
+<section class="section" id="about">
+    <h2>Sobre mí</h2>
+    <div class="card">
+     Soy un estudiante responsable, con ganas de trabajar y que se desenvuelve muy bien en equipo. 
+    Tengo un gran interés por la informática y quiero seguir aprendiendo.
+    </div>
+</section>
+
+<!-- EDUCACIÓN -->
+<section class="section">
+    <h2>Educación</h2>
+    <div class="card">DBH - Aratz Ikastola (2020-2024)</div>
+    <div class="card">Microinformática (2024-2026)</div>
+    <div class="card">HCA Certificado (2024-2025)</div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section class="section">
+    <h2>Experiencia</h2>
+    <div class="card">
+        <strong>Informática 404</strong><br>
+       2 años de Atención al cliente, reparación básica y trabajo en tienda
+    </div>
+
+    <div class="card">
+        <strong>Cuidado infantil</strong><br>
+        3 meses de experiencia cuidando a niños niños
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+    <h2>Habilidades</h2>
+    <div class="skills">
+        <span>Trabajo en equipo</span>
+        <span>Responsable</span>
+        <span>Puntual</span>
+        <span>Creativo</span>
+        <span>Disciplinado</span>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section">
+    <h2>Contacto</h2>
+    <div class="card">
+        📞 667 27 00 73<br>
+        📧 christianvidueiros12@gmail.com
+    </div>
+</section>
+
+<footer>
+    © 2026 Christian Vidueiros
+</footer>
+
+<script>
+// animación al hacer scroll
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            sec.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
